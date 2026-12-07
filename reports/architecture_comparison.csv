@@ -1,0 +1,13 @@
+model,mean MAE,worst fold,fold 1,fold 2,fold 3,fold 4,fold 5,bias min %,bias max %,unseen-city MAE,seconds
+final: hybrid with quarter-end ramp + within-month market,37.56,38.12,37.05,37.76,37.2,37.67,38.12,-0.98,0.8,39.72,4.39
+detrended LightGBM (first choice),56.26,103.96,44.75,103.96,47.27,50.93,34.42,-1.6,4.29,52.67,12.16
+"detrended LightGBM, small (300 trees, 15 leaves)",57.35,103.98,45.58,103.98,48.29,52.38,36.49,-1.62,4.28,53.69,2.52
+"detrended LightGBM, no coordinates",70.48,109.72,61.68,109.72,62.43,65.54,53.04,-1.57,4.34,71.22,12.32
+blend: detrended + no-time LightGBM,55.2,77.16,51.18,42.95,58.58,77.16,46.15,-3.15,1.26,77.16,30.59
+"spline GAM (linear, no trees)",56.87,102.27,43.71,102.27,49.21,51.81,37.38,-1.53,4.22,53.46,0.85
+hybrid: spline GAM + small LightGBM,54.68,98.32,43.82,98.32,46.07,51.2,34.0,-1.64,4.05,53.16,3.72
+hybrid: spline GAM + full LightGBM,54.37,98.11,43.88,98.11,45.68,51.04,33.16,-1.66,4.04,53.65,13.46
+LightGBM linear_tree + time index,156.86,208.52,208.52,166.5,77.49,205.02,126.76,-8.29,5.55,166.7,24.12
+"neural net (64-32), detrended",58.55,98.9,51.11,98.9,50.47,53.33,38.94,-1.47,3.98,55.04,64.02
+"neural net (128-64-32), detrended",60.98,103.78,51.54,103.78,52.76,55.56,41.25,-1.75,4.26,56.2,78.98
+"neural net (64-32), raw time input",138.04,318.8,108.24,318.8,90.48,54.85,117.81,-3.96,13.49,84.18,74.73
